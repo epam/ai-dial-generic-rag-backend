@@ -28,6 +28,10 @@ class PageExtractorConfig(DocumentParserConfig):
         default=1536,
         description="maximum size of extracted image",
     )
+    antialias: bool = Field(
+        default=False,
+        description="whether to use anti-aliasing of image",
+    )
 
 
 class PageExtractor(DocumentParser[PageExtractorConfig]):
@@ -48,7 +52,7 @@ class PageExtractor(DocumentParser[PageExtractorConfig]):
             for page_number, page in enumerate(await asyncio.to_thread(lambda: pdf.pages), start=1):
                 logger.info(f"processing page {page_number}...")
 
-                image = self._get_page_image(page, scaled_size=self.config.image_size)
+                image = self._get_page_image(page)
 
                 with io.BytesIO() as fp:
                     image.save(fp, format="png")
@@ -63,12 +67,14 @@ class PageExtractor(DocumentParser[PageExtractorConfig]):
                     metadata=ChunkMetadata(page_number=page_number),
                 )
 
-    @staticmethod
-    def _get_page_image(page: Page, scaled_size: int | None) -> Image:
-        width = None
-        height = None
+    def _get_page_image(self, page: Page) -> Image:
+        width = height = None
         if page.width > page.height:
-            width = scaled_size
+            width = self.config.image_size
         else:
-            height = scaled_size
-        return page.to_image(width=width, height=height).original
+            height = self.config.image_size
+        return page.to_image(
+            width=width,
+            height=height,
+            antialias=self.config.antialias,
+        ).original
