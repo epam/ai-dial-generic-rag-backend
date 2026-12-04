@@ -205,6 +205,33 @@ async def test_system_prompt_is_first_and_query_is_not_repeated_there():
     assert query not in system_message.content
 
 
+async def test_system_prompt_forbids_own_arithmetic_and_keeps_stated_results():
+    """A number that the model works out is not a fact of a document; a result that a context states is."""
+    messages = await _build("q", [_document(_text_chunk("CHUNK_BODY"))])
+    system_prompt = " ".join(messages[0].content.split())
+
+    assert "Do not calculate." in system_prompt
+    assert (
+        "work out from the figures of the contexts is information not present in the contexts"
+        in system_prompt
+    )
+    assert (
+        "A context can state such a result itself: look for it in all contexts and give it." in system_prompt
+    )
+    assert "say that they do not state the result" in system_prompt
+    assert "You may still compare stated figures in words" in system_prompt
+
+
+async def test_system_prompt_keeps_the_terms_and_assessments_of_the_contexts():
+    messages = await _build("q", [_document(_text_chunk("CHUNK_BODY"))])
+    system_prompt = " ".join(messages[0].content.split())
+
+    assert "Keep the wording of the contexts." in system_prompt
+    assert "exactly as written, also when the name is a short form or an abbreviation" in system_prompt
+    assert "do not write its full form, and do not replace it with another name" in system_prompt
+    assert "only with the assessment that the context gives" in system_prompt
+
+
 @pytest.mark.parametrize(
     "override",
     [
