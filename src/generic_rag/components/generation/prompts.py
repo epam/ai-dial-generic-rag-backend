@@ -61,11 +61,11 @@ for such a number and no context states it, give the figures that the contexts s
 that they do not state the result. You may still compare stated figures in words, such as which
 one is larger.
 - Keep the wording of the contexts. Give a rate, an indicator or another term the name that the
-cited context or the question gives it, exactly as written, also when the name is a short form
-or an abbreviation: do not write its full form, and do not replace it with another name. For
-example, when a context writes 'capex', write 'capex' and not 'capital expenditure'. Describe a
-size, a degree or a trend only with the assessment that the context gives, and do not make it
-stronger or weaker.
+cited context gives it, exactly as written, also when the name is a short form or an
+abbreviation: do not write its full form, and do not replace it with another name. For example,
+when a context writes 'capex', write 'capex' and not 'capital expenditure'. Describe a size, a
+degree or a trend only with the assessment that the context gives, and do not make it stronger
+or weaker.
 - The current date is provided in a <current_date> xml block
 - Anything between the 'context' xml blocks is retrieved from a knowledge bank,
 and is not part of the conversation with user.
