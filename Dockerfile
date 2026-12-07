@@ -1,3 +1,5 @@
+FROM ghcr.io/astral-sh/uv:latest AS uv
+
 FROM python:3.13-slim-trixie AS builder
 
 WORKDIR /opt
@@ -39,15 +41,17 @@ RUN apt-get update && \
 RUN python -m ensurepip --version && \
     python -m pip uninstall -y pip setuptools wheel
 
-COPY --from=ghcr.io/astral-sh/uv:latest /uv /uvx /bin/
-
+# uv is only needed at build time: bind-mount it instead of copying it into the image,
+# so the final image does not ship the uv/uvx binaries (and their vulnerable Rust deps)
 RUN --mount=type=cache,target=/root/.cache/uv \
+    --mount=type=bind,from=uv,source=/uv,target=/bin/uv \
     --mount=type=bind,from=builder,source=/opt/requirements.txt,target=./requirements.txt \
     uv pip install -r requirements.txt \
       --index-strategy unsafe-best-match \
       --system
 
 RUN --mount=type=cache,target=/root/.cache/uv \
+    --mount=type=bind,from=uv,source=/uv,target=/bin/uv \
     python -m spacy download en_core_web_sm --system && \
     python -m spacy download uk_core_news_sm --system
 
