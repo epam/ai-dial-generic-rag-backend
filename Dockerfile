@@ -29,7 +29,11 @@ RUN apt-get update && \
       libgthread-2.0 && \
     apt-get satisfy -y \
       "util-linux (>=2.41.5-0+deb13u1)" \
-      "openssl (>=3.5.7-1~deb13u2)" \
+      "openssl (>=3.5.10-1~deb13u1)" \
+      "libssl3t64 (>=3.5.10-1~deb13u1)" \
+      "openssl-provider-legacy (>=3.5.10-1~deb13u1)" \
+      "passwd (>=1:4.17.4-2+deb13u1)" \
+      "login.defs (>=1:4.17.4-2+deb13u1)" \
       "gzip (>=1.13-1+deb13u1)" \
       "libpcre2-8-0 (>=10.46-1~deb13u3)" \
       "libsqlite3-0 (>=3.46.1-7+deb13u2)" \
