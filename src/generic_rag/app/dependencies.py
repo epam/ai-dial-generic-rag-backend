@@ -111,7 +111,11 @@ class DialClientFactory:
 
 @singleton
 def http_session_factory(exit_stack: AsyncExitStack) -> ClientSession:
-    session = ClientSession()
+    session = ClientSession(
+        # set to 1MB since we are going to send serialized exceptions
+        # as SSE events, and default value of 256KB is not sufficient sometimes
+        read_bufsize=1024**2,
+    )
     exit_stack.push_async_exit(session)
     return session
 
