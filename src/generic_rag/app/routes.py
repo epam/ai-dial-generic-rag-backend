@@ -172,7 +172,7 @@ async def create_document(
     overwrite: Annotated[
         bool,
         Query(description="allow to overwrite the document that already exists (if any)"),
-    ] = False,
+    ] = True,
     facade_service: Inject[FacadeService] = NotImplemented,
 ) -> Document:
     """
