@@ -35,6 +35,8 @@ RUN apt-get update && \
       "passwd (>=1:4.17.4-2+deb13u1)" \
       "login.defs (>=1:4.17.4-2+deb13u1)" \
       "gzip (>=1.13-1+deb13u1)" \
+      "libc-bin (>=2.41-12+deb13u6)" \
+      "libc6 (>= 2.41-12+deb13u6)" \
       "libpcre2-8-0 (>=10.46-1~deb13u3)" \
       "libsqlite3-0 (>=3.46.1-7+deb13u2)" \
       "libzstd1 (>=1.5.7+dfsg-1+deb13u1)" \
