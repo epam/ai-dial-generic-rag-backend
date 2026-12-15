@@ -3,6 +3,7 @@ import base64
 import dataclasses
 import enum
 import functools
+import gzip
 import logging
 import pickle
 import signal
@@ -116,7 +117,11 @@ class JobRunner[T: JobPayload](ABC):
         ) as event_source:
             async for event in event_source:
                 if event.type == "exception":
-                    exc = pickle.loads(base64.b64decode(event.data))
+                    exc = pickle.loads(
+                        gzip.decompress(
+                            base64.b64decode(event.data),
+                        )
+                    )
                     logger.warning(f"Got exception from server: {exc}")
                     reraise(type(exc), exc, exc.__traceback__)
 
@@ -147,7 +152,11 @@ async def run_as_event_stream(coro: Coroutine, request: Request) -> AsyncGenerat
         pickling_support.install(e)
         yield ServerSentEvent(
             event="exception",
-            data=base64.b64encode(pickle.dumps(e)).decode(),
+            raw_data=base64.b64encode(
+                gzip.compress(
+                    pickle.dumps(e),
+                ),
+            ).decode(),
         )
     finally:
         if task.cancel():
