@@ -38,7 +38,7 @@ Use only what is visible on the page. Do not invent anything.
 Make sure to properly escape special characters, like double quotes, in string fields.
 """
 
-PAGE_DESCRIPTION_DEFAULT_LLM_DEPLOYMENT = "gpt-4.1-mini-2025-04-14"
+PAGE_DESCRIPTION_DEFAULT_LLM_DEPLOYMENT = "gpt-5.6-luna-2026-07-09"
 PAGE_DESCRIPTION_MAX_IMAGE_SIZE = 800
 
 # Error message in the openai library tells to use math.inf, but the type for the max_retries is int

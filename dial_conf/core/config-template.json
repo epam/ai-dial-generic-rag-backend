@@ -85,7 +85,7 @@
         "generation": {
           "type": "default",
           "llm": {
-            "deployment_name": "gpt-4.1-2025-04-14"
+            "deployment_name": "gpt-5.6-terra-2026-07-09"
           }
         }
       }
