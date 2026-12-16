@@ -24,9 +24,7 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 
 RUN apt-get update && \
     apt-get install --no-install-recommends -y \
-      libmagic1 \
-      libgl1 \
-      libgthread-2.0 && \
+      libmagic1 && \
     apt-get satisfy -y \
       "util-linux (>=2.41.5-0+deb13u1)" \
       "openssl (>=3.5.10-1~deb13u1)" \
@@ -54,7 +52,12 @@ RUN --mount=type=cache,target=/root/.cache/uv \
     --mount=type=bind,from=builder,source=/opt/requirements.txt,target=./requirements.txt \
     uv pip install -r requirements.txt \
       --index-strategy unsafe-best-match \
-      --system
+      --system && \
+    # unstructured-inference depends on the GUI build of opencv, which needs libGL (mesa, llvm, libxml2, X11)
+    # at runtime. Replace it with the headless build of the same version, so these libs are not shipped.
+    OPENCV_VERSION=$(python -c "import importlib.metadata as m; print(m.version('opencv-python'))") && \
+    uv pip uninstall --system opencv-python && \
+    uv pip install --system --no-deps "opencv-python-headless==${OPENCV_VERSION}"
 
 RUN --mount=type=cache,target=/root/.cache/uv \
     --mount=type=bind,from=uv,source=/uv,target=/bin/uv \
