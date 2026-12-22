@@ -619,8 +619,14 @@ class LlmConfig(BaseModel):
         default=DEFAULT_LLM_DEPLOYMENT,
         description="Name of LLM deployment to use.",
     )
-    temperature: float = Field(
-        default=0.0, ge=0.0, le=2.0, description="Controls the randomness and creativity of a LLM's output."
+    temperature: float | None = Field(
+        default=None,
+        ge=0.0,
+        le=2.0,
+        description=(
+            "Controls the randomness and creativity of a LLM's output. "
+            "It is sent to the LLM only when it is set. Many reasoning models reject a custom temperature."
+        ),
     )
     max_retries: int = Field(
         default=3,
