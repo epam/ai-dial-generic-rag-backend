@@ -308,6 +308,7 @@ class DialClient(ModelProvider):
             model=config.deployment_name,
             api_version=OPENAI_API_VERSION,
             openai_api_type="azure",
+            # LangChain omits parameters that are None from the request, so an unset temperature is not sent
             temperature=config.temperature,
             streaming=True,
             max_retries=config.max_retries,
